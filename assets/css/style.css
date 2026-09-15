@@ -2750,3 +2750,47 @@ body.verify-email-mode #bottom-nav {
 body.verify-email-mode {
     display: block;
 }
+
+
+/* ---------- Job Kind Dropdown Update ---------- */
+.form-label {
+    display: block;
+    margin: 8px 2px 6px;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text-secondary);
+}
+
+.job-kind-select {
+    font-weight: 850;
+}
+
+.job-kind-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 900;
+    background: rgba(37, 99, 235, 0.10);
+    color: var(--primary-blue);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+.detail-job-kind {
+    font-weight: 900;
+    color: var(--primary-blue);
+}
+
+@media (max-width: 760px) {
+    .form-label {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .job-kind-badge {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}
