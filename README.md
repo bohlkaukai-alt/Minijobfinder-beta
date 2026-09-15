@@ -617,3 +617,31 @@ Umgesetzt:
 - Footer-Links mobil kompakter gemacht.
 - Admin-Seite mobil nutzbarer gemacht.
 - Service-Worker-Version erhöht.
+
+## Update: Job-Art Dropdown
+
+Neu hinzugefügt:
+- `assets/js/job-kind.js`
+
+Geändert:
+- `index.html`
+- `assets/js/jobs.js`
+- `assets/js/features.js`
+- `assets/js/admin.js`
+- `assets/css/style.css`
+- `sw.js`
+- `README.md`
+
+Umgesetzt:
+- Beim Erstellen eines Jobs gibt es jetzt ein Dropdown `Job-Art`.
+- Auswahlmöglichkeiten:
+  - `Minijob`
+  - `Ferienjob`
+  - `Praktikum`
+- Die Auswahl wird in Firestore als `jobKind` gespeichert.
+- Zusätzlich wird `jobKindLabel` gespeichert.
+- Bestehende Jobs ohne `jobKind` werden automatisch als `Minijob` angezeigt.
+- Jobkarten zeigen die Job-Art als Badge.
+- Die Job-Detailseite zeigt die Job-Art.
+- Die Admin-Jobübersicht zeigt die Job-Art.
+- Service-Worker-Version auf `v18` erhöht.
