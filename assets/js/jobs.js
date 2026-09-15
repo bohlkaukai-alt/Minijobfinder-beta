@@ -113,6 +113,12 @@ function showCreateJobScreen() {
             <div class="type-option ${selectedJobType === 'offer' ? 'active' : ''}" onclick="selectJobType(event,'offer')">Ich biete Hilfe an</div>
             <div class="type-option ${selectedJobType === 'seek' ? 'active' : ''}" onclick="selectJobType(event,'seek')">Ich suche Hilfe</div>
         </div>
+        <label class="form-label job-kind-label" for="job-kind">Job-Art</label>
+        <select id="job-kind" class="form-input job-kind-select">
+            <option value="minijob">💼 Minijob</option>
+            <option value="ferienjob">🏖️ Ferienjob</option>
+            <option value="praktikum">🎓 Praktikum</option>
+        </select>
         <input id="job-title" class="form-input" placeholder="Titel">
         <select id="job-category" class="form-input" onchange="toggleCustomCategory()">
             <option value="">Kategorie</option>${categories.filter(c => c !== 'Alle').map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}

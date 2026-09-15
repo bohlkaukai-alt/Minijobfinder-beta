@@ -21,6 +21,12 @@ let adminProfile = null;
 let adminJobs = [];
 let adminUnsubscribe = null;
 
+function adminGetJobKindLabel(value) {
+    if (value === 'ferienjob') return '🏖️ Ferienjob';
+    if (value === 'praktikum') return '🎓 Praktikum';
+    return '💼 Minijob';
+}
+
 function adminEscapeHtml(str) {
     if (str === undefined || str === null) return '';
     return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
@@ -291,6 +297,7 @@ function renderAdminJobCard(id, job) {
         <p>${adminEscapeHtml(job.description || '').slice(0, 260)}${String(job.description || '').length > 260 ? '…' : ''}</p>
         <div class="admin-job-meta">
             <span>Ersteller: ${adminEscapeHtml(job.creatorName || job.createdBy || 'Unbekannt')}</span>
+            <span>Job-Art: ${adminEscapeHtml(adminGetJobKindLabel(job.jobKind || 'minijob'))}</span>
             <span>Bezahlung: ${adminEscapeHtml(job.payment || '-')}</span>
             <span>Erstellt: ${adminFormatDate(job.createdAt)}</span>
             <span>ID: ${adminEscapeHtml(id)}</span>
@@ -318,6 +325,7 @@ function adminOpenJob(jobId) {
             <div><strong>Status</strong><span>${adminEscapeHtml(getAdminJobStatus(j))}</span></div>
             <div><strong>Ersteller</strong><span>${adminEscapeHtml(j.creatorName || j.createdBy || '-')}</span></div>
             <div><strong>User-ID</strong><span>${adminEscapeHtml(j.createdBy || '-')}</span></div>
+            <div><strong>Job-Art</strong><span>${adminEscapeHtml(adminGetJobKindLabel(j.jobKind || 'minijob'))}</span></div>
             <div><strong>Bezahlung</strong><span>${adminEscapeHtml(j.payment || '-')}</span></div>
             <div><strong>Koordinaten</strong><span>${adminEscapeHtml(j.lat || '-')} / ${adminEscapeHtml(j.lng || '-')}</span></div>
             <div><strong>Erstellt</strong><span>${adminFormatDate(j.createdAt)}</span></div>

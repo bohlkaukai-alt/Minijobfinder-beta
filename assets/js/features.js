@@ -221,6 +221,12 @@ showCreateJobScreen = function() {
     const cats = getAllCategories().filter(c => c !== 'Alle');
     document.getElementById('main-content').innerHTML = `<div class="form-page"><h2>Job erstellen</h2>
         <div class="job-type-selector"><div class="type-option ${selectedJobType === 'offer' ? 'active' : ''}" onclick="selectJobType(event,'offer')">Ich biete Hilfe an</div><div class="type-option ${selectedJobType === 'seek' ? 'active' : ''}" onclick="selectJobType(event,'seek')">Ich suche Hilfe</div></div>
+        <label class="form-label job-kind-label" for="job-kind">Job-Art</label>
+        <select id="job-kind" class="form-input job-kind-select">
+            <option value="minijob">💼 Minijob</option>
+            <option value="ferienjob">🏖️ Ferienjob</option>
+            <option value="praktikum">🎓 Praktikum</option>
+        </select>
         <input id="job-title" class="form-input" placeholder="Titel">
         <select id="job-category" class="form-input" onchange="toggleCustomCategory()"><option value="">Kategorie</option>${cats.map(c => `<option value="${escapeHtml(c)}">${getCategoryEmoji(c)} ${escapeHtml(c)}</option>`).join('')}</select>
         <div id="custom-category-div" style="display:none"><input id="custom-category" class="form-input" placeholder="Eigene Kategorie"></div>
