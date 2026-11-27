@@ -1,6 +1,6 @@
 // ---------- Security / Quality Patch ----------
 // Karte, E-Mail-Verifizierung, Domain-Whitelist, Ban-Hash, Wortfilter, Job-Preisprüfung,
-// Job-Draft-Schutz und einfaches Reputations-Meter.
+// Job-Draft-Schutz.
 
 const SEESEN_FALLBACK = { lat: 51.8909, lng: 10.1780, displayName: 'Seesen, Niedersachsen, Deutschland', source: 'seesen-fallback' };
 
@@ -369,43 +369,6 @@ if (typeof register === 'function' && !register.__secureWrapped) {
 }
 
 // E-Mail-Verifizierung deaktiviert, damit keine automatischen System-Mails versendet werden.
-
-// Reputations-Meter: einfache Anzeige im Profil.
-function reputationScoreFromUser(user, ratingAvg = 0, ratingCount = 0) {
-    let score = 40;
-    score += 10; // Grundvertrauen für registrierten Account, ohne E-Mail-Verifizierungszwang
-    score += Math.min(25, ratingAvg * 5);
-    score += Math.min(15, ratingCount * 3);
-    return Math.max(0, Math.min(100, Math.round(score)));
-}
-function reputationMarkup(score) {
-    const label = score >= 80 ? 'Sehr zuverlässig' : score >= 60 ? 'Zuverlässig' : score >= 40 ? 'Neu / mittel' : 'Noch wenig Vertrauen';
-    return `<div class="reputation-meter card" style="cursor:auto">
-        <div class="reputation-head"><strong>Reputation</strong><span>${score}/100</span></div>
-        <div class="reputation-bar"><i style="width:${score}%"></i></div>
-        <p class="small-muted">${label}</p>
-    </div>`;
-}
-if (typeof showProfileScreen === 'function' && !showProfileScreen.__reputationWrapped) {
-    const oldShowProfileScreenRep = showProfileScreen;
-    showProfileScreen = function() {
-        const result = oldShowProfileScreenRep.apply(this, arguments);
-        setTimeout(async () => {
-            const container = document.querySelector('.profile-page') || document.getElementById('main-content')?.firstElementChild;
-            if (!container || document.querySelector('.reputation-meter')) return;
-            let ratingAvg = 0, ratingCount = 0;
-            try {
-                const snap = await db.collection('ratings').where('toUserId','==',currentUser.uid).get();
-                const vals = snap.docs.map(d => d.data().stars || d.data().rating || 0).filter(Boolean);
-                ratingCount = vals.length;
-                ratingAvg = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
-            } catch(e) {}
-            container.insertAdjacentHTML('afterbegin', reputationMarkup(reputationScoreFromUser(auth.currentUser || currentUser, ratingAvg, ratingCount)));
-        }, 200);
-        return result;
-    };
-    showProfileScreen.__reputationWrapped = true;
-}
 
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
