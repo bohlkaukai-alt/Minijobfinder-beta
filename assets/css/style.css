@@ -2099,21 +2099,6 @@ input[type="email"].form-input:invalid {
 }
 .address-suggestions button:hover { background: var(--chip-bg); }
 .verify-email-card { max-width: 620px; margin: 18px auto; }
-.reputation-meter { margin-bottom: 12px; }
-.reputation-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
-.reputation-bar {
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, .25);
-    overflow: hidden;
-    margin-bottom: 7px;
-}
-.reputation-bar i {
-    display:block;
-    height:100%;
-    border-radius:999px;
-    background: linear-gradient(90deg, var(--accent-orange), var(--success));
-}
 .admin-toolbar { grid-template-columns: minmax(220px, 1fr) 190px 190px auto auto; }
 @media (max-width: 900px) {
     .admin-toolbar { grid-template-columns: 1fr; }
