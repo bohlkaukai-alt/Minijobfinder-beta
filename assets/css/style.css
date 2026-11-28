@@ -2262,7 +2262,7 @@ body.verify-email-mode #bottom-nav {
 
     .main-content {
         width: 100%;
-        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+        padding-bottom: calc(140px + env(safe-area-inset-bottom));
     }
 
     .app-header {
@@ -2852,13 +2852,13 @@ body[data-device="tablet"] #app {
 
 html[data-device="tablet"] .main-content,
 body[data-device="tablet"] .main-content {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
 }
 
 /* Toast über der fixen Leiste platzieren (schlägt das Critical-CSS in index.html). */
 body[data-device="tablet"] .toast,
 body[data-device="mobile"] .toast {
-    bottom: max(104px, calc(env(safe-area-inset-bottom) + 96px));
+    bottom: max(124px, calc(env(safe-area-inset-bottom) + 120px));
 }
 
 @media (max-width: 760px) {
@@ -3097,6 +3097,38 @@ body[data-device="tablet"] .bottom-nav {
 .back-arrow:active {
     transform: translateX(-3px) scale(0.94);
 }
+
+/* ---------- Dark Mode: alle Elemente sichtbar machen ---------- */
+html[data-theme="dark"] .material-icons,
+body[data-theme="dark"] .material-icons { color: #E0E0E0; }
+html[data-theme="dark"] .status-done,
+body[data-theme="dark"] .status-done { color: #9CA3AF; }
+html[data-theme="dark"] .star,
+body[data-theme="dark"] .star { color: #6B7280; }
+html[data-theme="dark"] .location-pill,
+body[data-theme="dark"] .location-pill { color: #F5F5F5; }
+html[data-theme="dark"] .icon-pill,
+body[data-theme="dark"] .icon-pill { color: #F5F5F5; }
+html[data-theme="dark"] .filter-chip,
+body[data-theme="dark"] .filter-chip { color: #D1D5DB; }
+html[data-theme="dark"] .filter-chip.active,
+body[data-theme="dark"] .filter-chip.active { color: #FFFFFF; }
+html[data-theme="dark"] .nav-item,
+body[data-theme="dark"] .nav-item { color: #9CA3AF; }
+html[data-theme="dark"] .nav-item.active,
+body[data-theme="dark"] .nav-item.active { color: #FFFFFF; }
+html[data-theme="dark"] .small-muted,
+body[data-theme="dark"] .small-muted { color: #9CA3AF; }
+html[data-theme="dark"] input,
+body[data-theme="dark"] input,
+html[data-theme="dark"] select,
+body[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+body[data-theme="dark"] textarea { color: #F5F5F5; }
+html[data-theme="dark"] .back-arrow,
+body[data-theme="dark"] .back-arrow { color: #F5F5F5; }
+html[data-theme="dark"] .header-title,
+body[data-theme="dark"] .header-title { color: #FFFFFF; }
 
 @media (prefers-reduced-motion: reduce) {
     *,
