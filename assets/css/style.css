@@ -139,21 +139,15 @@ body[data-theme="dark"] .app-header h1 span {
 .header-logo {
     width: 30px;
     height: 30px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 8px;
     vertical-align: middle;
     margin-right: 6px;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
-    /* Weißer Rand des Logos verbergen: Bild leicht skalieren und Container clippen */
-    transform: scale(1.15);
-    overflow: hidden;
 }
-/* Container für das Logo, damit der skalierte Rand abgeschnitten wird */
 .app-header h1 span {
     display: inline-flex;
     align-items: center;
-    overflow: hidden;
-    border-radius: 8px;
 }
 
 .app-header h1 span,
