@@ -958,6 +958,27 @@ body[data-device="tablet"] .map-container {
     background: color-mix(in srgb, var(--cat, var(--accent-orange)) 18%, transparent);
     color: var(--cat, var(--accent-orange));
 }
+/* Favoriten-Herz neben der Kategorie */
+.fav-heart {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .18s var(--ease-out), color .18s var(--ease-out), background .18s var(--ease-out);
+}
+.fav-heart .material-icons { font-size: 19px; line-height: 1; }
+.fav-heart:hover { background: rgba(239,68,68,.10); color: #EF4444; transform: scale(1.08); }
+.fav-heart:active { transform: scale(.92); }
+.fav-heart.liked { color: #EF4444; background: rgba(239,68,68,.10); }
+.fav-heart.liked .material-icons { animation: favPop .24s var(--ease-out); }
+@keyframes favPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.favorites-page { padding-bottom: 8px; }
 .status-done { background: rgba(100,116,139,.16); color: #64748B; }
 .job-desc { font-size: 13px; color: var(--text-secondary); margin: 10px 0; }
 .job-meta,
@@ -3129,6 +3150,10 @@ html[data-theme="dark"] .back-arrow,
 body[data-theme="dark"] .back-arrow { color: #F5F5F5; }
 html[data-theme="dark"] .header-title,
 body[data-theme="dark"] .header-title { color: #FFFFFF; }
+html[data-theme="dark"] .fav-heart,
+body[data-theme="dark"] .fav-heart { color: #E5E7EB; }
+html[data-theme="dark"] .fav-heart.liked,
+body[data-theme="dark"] .fav-heart.liked { color: #FF6B6B; }
 
 @media (prefers-reduced-motion: reduce) {
     *,
