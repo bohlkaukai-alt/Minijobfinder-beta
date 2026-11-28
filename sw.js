@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minijob-finder-v27';
+const CACHE_NAME = 'minijob-finder-v28';
 const CORE_ASSETS = [
   './',
   './index.html',

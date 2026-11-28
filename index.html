@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=v26">
+    <link rel="stylesheet" href="assets/css/style.css?v=v27">
 
     <style id="critical-app-fallback-css">
         :root {
@@ -315,7 +315,7 @@
         });
         if ('caches' in window) {
             caches.keys().then(function(keys) {
-                return Promise.all(keys.filter(function(k){ return /^minijob-finder-v\d+/.test(k) && k !== 'minijob-finder-v27'; }).map(function(k){ return caches.delete(k); }));
+                return Promise.all(keys.filter(function(k){ return /^minijob-finder-v\d+/.test(k) && k !== 'minijob-finder-v28'; }).map(function(k){ return caches.delete(k); }));
             }).catch(function(){});
         }
         if ('serviceWorker' in navigator) {
