@@ -8,6 +8,7 @@ function showProfileScreen() {
             <p class="small-muted">${escapeHtml(currentUser?.email || '')}</p>
             ${isAdmin() ? '<span class="admin-badge">Admin</span>' : ''}
         </div>
+        <div class="card" onclick="navigateTo('favorites')"><strong>❤️ Favoriten</strong><p class="small-muted">Gespeicherte Minijobs (<span data-fav-count>0</span>)</p></div>
         <div class="card" onclick="navigateTo('my-jobs')"><strong>Meine Jobs</strong><p class="small-muted">Eigene Anzeigen verwalten</p></div>
         <div class="card" onclick="navigateTo('ratings')"><strong>Bewertungen</strong><p class="small-muted">Bewertungen ansehen</p></div>
         <div class="card" onclick="navigateTo('settings')"><strong>Einstellungen</strong><p class="small-muted">Radius, Währung, Design</p></div>
