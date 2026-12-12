@@ -121,25 +121,55 @@ function clearInlineAuthError() {
     }
 }
 
+// Setzt den Text eines Buttons, ohne vorhandene Icons zu entfernen.
+function setAuthButtonLabel(btn, text) {
+    if (!btn) return;
+    const label = btn.querySelector('.btn-label');
+    if (label) label.textContent = text;
+    else btn.textContent = text;
+}
+
+// Passwort ein-/ausblenden (Auge-Symbol)
+function togglePasswordVisibility(inputId, button) {
+    const input = document.getElementById(inputId);
+    if (!input || !button) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    const icon = button.querySelector('.material-icons');
+    if (icon) icon.textContent = show ? 'visibility_off' : 'visibility';
+    const label = show ? 'Passwort verbergen' : 'Passwort anzeigen';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+}
+
 function showLoginScreen() {
     document.getElementById('main-content').innerHTML = `
         <div class="login-screen">
             <div class="login-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-                    <div>
-                        <div class="login-logo">💼</div>
-                        <h2 class="login-title"><span class="brand-gradient">MiniJob</span> Finder</h2>
-                        <p class="login-subtitle">Jobs in deiner Nähe finden, anbieten und direkt Kontakt aufnehmen.</p>
+                <div class="auth-head">
+                    <div class="auth-brand">
+                        <img class="auth-logo" src="assets/img/logo.png" alt="MiniJob Finder">
+                        <span class="auth-wordmark"><b>MiniJob</b> Finder</span>
                     </div>
                     ${typeof themeToggleMarkup === 'function' ? themeToggleMarkup() : ''}
                 </div>
+                <h2 class="login-title">Willkommen zurück!</h2>
+                <p class="login-subtitle">Melde dich an und entdecke neue Möglichkeiten mit MiniJob Finder.</p>
                 <div id="auth-error-box" class="auth-error hidden"></div>
-                <input id="login-email" type="email" inputmode="email" autocomplete="email" class="form-input" placeholder="E-Mail" autocomplete="email" inputmode="email">
-                <input id="login-password" type="password" class="form-input" placeholder="Passwort" autocomplete="current-password" onkeydown="if(event.key==='Enter') login()">
-                <button id="login-button" class="btn btn-accent" onclick="login()">Anmelden</button>
-                <button class="btn btn-outline" onclick="showRegister()" style="margin-top:8px">Registrieren</button>
-                <div id="guest-login-section" style="margin-top:12px"></div>
-                <p class="login-help">Falls der Login auf einem eigenen Server nicht funktioniert: Domain in Firebase Authentication → Settings → Authorized domains eintragen.</p>
+                <div class="auth-field">
+                    <span class="material-icons" aria-hidden="true">mail_outline</span>
+                    <input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="E-Mail" aria-label="E-Mail">
+                </div>
+                <div class="auth-field">
+                    <span class="material-icons" aria-hidden="true">lock_outline</span>
+                    <input id="login-password" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort" onkeydown="if(event.key==='Enter') login()">
+                    <button type="button" class="auth-eye" onclick="togglePasswordVisibility('login-password', this)" aria-label="Passwort anzeigen" title="Passwort anzeigen"><span class="material-icons">visibility_off</span></button>
+                </div>
+                <div class="login-reset-row"><button type="button" class="link-btn forgot-password-link" onclick="showForgotPassword()">Passwort vergessen?</button></div>
+                <button id="login-button" class="btn btn-accent" onclick="login()"><span class="material-icons" aria-hidden="true">login</span><span class="btn-label">Anmelden</span></button>
+                <p class="auth-switch">Noch kein Konto? <button type="button" class="link-btn" onclick="showRegister()">Jetzt registrieren</button></p>
+                <div class="auth-divider"><span>oder</span></div>
+                <div id="guest-login-section"></div>
             </div>
         </div>`;
     if (typeof updateThemeToggleButtons === 'function') updateThemeToggleButtons(document.body?.getAttribute('data-theme') || getSavedTheme());
@@ -153,13 +183,8 @@ async function checkGuestAccess() {
         const snap = await db.collection('users').where('guestAccessEnabled', '==', true).limit(1).get({ source: 'server' });
         if (!snap.empty) {
             section.innerHTML = `
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                    <div style="flex:1;height:1px;background:var(--border)"></div>
-                    <span class="small-muted" style="white-space:nowrap">oder</span>
-                    <div style="flex:1;height:1px;background:var(--border)"></div>
-                </div>
-                <button class="btn btn-outline" onclick="loginAsGuest()" style="width:100%">
-                    👤 Als Gast fortfahren
+                <button class="btn btn-outline" onclick="loginAsGuest()">
+                    <span class="material-icons" aria-hidden="true">person_outline</span><span class="btn-label">Als Gast fortfahren</span>
                 </button>`;
         } else {
             section.innerHTML = '';
@@ -172,14 +197,14 @@ async function checkGuestAccess() {
 async function loginAsGuest() {
     const btn = document.querySelector('#guest-login-section .btn');
     try {
-        if (btn) { btn.disabled = true; btn.textContent = 'Wird angemeldet...'; }
+        if (btn) { btn.disabled = true; setAuthButtonLabel(btn, 'Wird angemeldet...'); }
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
         await auth.signInAnonymously();
         showToast('Als Gast angemeldet');
     } catch (err) {
         showInlineAuthError(getAuthErrorMessage(err));
     } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '👤 Als Gast fortfahren'; }
+        if (btn) { btn.disabled = false; setAuthButtonLabel(btn, 'Als Gast fortfahren'); }
     }
 }
 
@@ -217,14 +242,14 @@ async function login() {
     clearInlineAuthError();
     if (!e || !p) { showInlineAuthError('E-Mail und Passwort eingeben.'); return; }
     try {
-        if (btn) { btn.disabled = true; btn.textContent = 'Wird angemeldet...'; }
+        if (btn) { btn.disabled = true; setAuthButtonLabel(btn, 'Wird angemeldet...'); }
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
         await auth.signInWithEmailAndPassword(e, p);
         showToast('Angemeldet');
     } catch(err) {
         showInlineAuthError(getAuthErrorMessage(err));
     } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Anmelden'; }
+        if (btn) { btn.disabled = false; setAuthButtonLabel(btn, 'Anmelden'); }
     }
 }
 
@@ -419,7 +444,9 @@ function ensurePasswordHint(input) {
     if (!input || !input.id) return;
     let hint = document.querySelector(`[data-password-hint-for="${input.id}"]`);
     if (!hint) {
-        input.insertAdjacentHTML('afterend', passwordHintMarkup(input.id));
+        // Hinweis unter das ganze Feld setzen (nicht in die Icon-Zeile)
+        const host = input.closest('.auth-field') || input;
+        host.insertAdjacentHTML('afterend', passwordHintMarkup(input.id));
         hint = document.querySelector(`[data-password-hint-for="${input.id}"]`);
     }
     updatePasswordHint(input);

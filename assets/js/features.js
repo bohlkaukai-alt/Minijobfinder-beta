@@ -52,34 +52,66 @@ function getRadiusOptionsHtml(selected = radiusFilter) {
 
 // ---------- AUTH / ONBOARDING ----------
 showRegister = function() {
-    document.getElementById('main-content').innerHTML = `<div class="auth-screen">
-        <button class="theme-toggle auth-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Darkmode umschalten"><span class="material-icons">dark_mode</span></button>
-        <div class="auth-card">
-            <span class="auth-logo">💼</span><h2><span class="brand-gradient">Registrieren</span></h2>
-            <div id="auth-error" class="auth-error hidden"></div>
-            <input id="reg-name" class="form-input" placeholder="Name" autocomplete="name">
-            <input id="reg-city" class="form-input" placeholder="Wohnort / Stadt" autocomplete="address-level2">
-            <input id="reg-email" type="email" inputmode="email" autocomplete="email" class="form-input" placeholder="E-Mail" autocomplete="email">
-            <input id="reg-password" type="password" class="form-input" placeholder="Passwort" autocomplete="new-password">
-            <input id="reg-birthdate" type="date" class="form-input">
+    document.getElementById('main-content').innerHTML = `<div class="login-screen">
+        <div class="login-card">
+            <div class="auth-head">
+                <div class="auth-brand">
+                    <img class="auth-logo" src="assets/img/logo.png" alt="MiniJob Finder">
+                    <span class="auth-wordmark"><b>MiniJob</b> Finder</span>
+                </div>
+                ${typeof themeToggleMarkup === 'function' ? themeToggleMarkup() : ''}
+            </div>
+            <h2 class="login-title">Konto erstellen</h2>
+            <p class="login-subtitle">Registriere dich kostenlos und profitiere von allen Funktionen.</p>
+            <div id="auth-error-box" class="auth-error hidden"></div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">person_outline</span>
+                <input id="reg-name" type="text" autocomplete="name" placeholder="Name" aria-label="Name">
+            </div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">home_outline</span>
+                <input id="reg-city" type="text" autocomplete="address-level2" placeholder="Wohnort / Stadt" aria-label="Wohnort / Stadt">
+            </div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">mail_outline</span>
+                <input id="reg-email" type="email" inputmode="email" autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+            </div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">lock_outline</span>
+                <input id="reg-password" type="password" autocomplete="new-password" placeholder="Passwort" aria-label="Passwort">
+                <button type="button" class="auth-eye" onclick="togglePasswordVisibility('reg-password', this)" aria-label="Passwort anzeigen" title="Passwort anzeigen"><span class="material-icons">visibility_off</span></button>
+            </div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">lock_outline</span>
+                <input id="reg-password2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen" aria-label="Passwort wiederholen">
+                <button type="button" class="auth-eye" onclick="togglePasswordVisibility('reg-password2', this)" aria-label="Passwort anzeigen" title="Passwort anzeigen"><span class="material-icons">visibility_off</span></button>
+            </div>
+            <div class="auth-field">
+                <span class="material-icons" aria-hidden="true">cake_outlined</span>
+                <input id="reg-birthdate" type="date" aria-label="Geburtsdatum">
+            </div>
             <div class="device-choice compact"><button onclick="setManualDevice('mobile')">Handy</button><button onclick="setManualDevice('tablet')">Tablet/iPad</button><button onclick="setManualDevice('desktop')">PC</button></div>
-            <button id="register-button" class="btn btn-accent" onclick="register()">Registrieren</button>
-            <button class="btn btn-outline" onclick="showLoginScreen()">Zurück</button>
+            <button id="register-button" class="btn btn-accent" onclick="register()"><span class="material-icons" aria-hidden="true">person_add</span><span class="btn-label">Konto erstellen</span></button>
+            <div class="auth-divider"><span>oder</span></div>
+            <p class="auth-switch">Schon ein Konto? <button type="button" class="link-btn" onclick="showLoginScreen()">Anmelden</button></p>
         </div></div>`;
+    if (typeof updateThemeToggleButtons === 'function') updateThemeToggleButtons(document.body?.getAttribute('data-theme') || getSavedTheme());
 };
 register = async function() {
     const n = document.getElementById('reg-name')?.value.trim();
     const city = document.getElementById('reg-city')?.value.trim();
     const e = document.getElementById('reg-email')?.value.trim();
     const p = document.getElementById('reg-password')?.value;
+    const p2 = document.getElementById('reg-password2')?.value;
     const b = document.getElementById('reg-birthdate')?.value;
     const btn = document.getElementById('register-button');
     clearInlineAuthError();
-    if (!n || !city || !e || !p || !b) { showInlineAuthError('Alle Felder ausfüllen.'); return; }
+    if (!n || !city || !e || !p || !p2 || !b) { showInlineAuthError('Alle Felder ausfüllen.'); return; }
+    if (p !== p2) { showInlineAuthError('Die Passwörter stimmen nicht überein.'); return; }
     const age = Math.floor((new Date() - new Date(b)) / (365.25 * 24 * 60 * 60 * 1000));
     if (age < 13) { showInlineAuthError('Du musst mindestens 13 Jahre alt sein.'); return; }
     try {
-        if (btn) { btn.disabled = true; btn.textContent = 'Wird registriert...'; }
+        if (btn) { btn.disabled = true; setAuthButtonLabel(btn, 'Wird registriert...'); }
         await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
         const r = await auth.createUserWithEmailAndPassword(e, p);
         await ensureUserProfile(r.user, { name: n, email: e, age, city, bio: '', profileColor: '#2563EB' });
@@ -87,7 +119,7 @@ register = async function() {
         try { await r.user.sendEmailVerification(); } catch (_) {}
         showVerificationScreen(e);
     } catch(err) { showInlineAuthError(getAuthErrorMessage(err)); }
-    finally { if (btn) { btn.disabled = false; btn.textContent = 'Registrieren'; } }
+    finally { if (btn) { btn.disabled = false; setAuthButtonLabel(btn, 'Konto erstellen'); } }
 };
 function showVerificationScreen(email) {
     document.getElementById('main-content').innerHTML = `
