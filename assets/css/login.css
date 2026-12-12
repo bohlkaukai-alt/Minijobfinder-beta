@@ -1,0 +1,434 @@
+/* =========================================================
+   Login & Registrierung – MiniJob Finder
+   Dunkles, ruhiges Design: sehr dunkles Anthrazit als
+   Hintergrund, etwas helleres Anthrazit für die Karte,
+   vorhandenes MiniJob-Blau (#2563EB) als Akzent.
+   Enthält keine übertriebenen Verläufe oder Leuchteffekte.
+   ========================================================= */
+
+/* ---------- Grundfläche ---------- */
+body:has(.login-screen),
+#app:has(.login-screen) {
+    background: #0B0D12;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.login-screen {
+    min-height: calc(100vh - 48px);
+    background: #0B0D12;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 26px 14px 40px;
+    overflow-x: hidden;
+}
+
+body[data-device="desktop"] .login-screen {
+    min-height: calc(100vh - 48px);
+    padding: 32px 16px 48px;
+}
+
+/* ---------- Karte ---------- */
+body .login-screen .login-card {
+    width: min(100%, 440px);
+    margin: 0 auto;
+    background: #14171D;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 26px 24px 24px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    text-align: left;
+    color: #F5F7FA;
+}
+
+/* ---------- Kopfbereich mit Original-Logo ---------- */
+.auth-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.auth-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    object-fit: contain;
+    display: block;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.auth-wordmark {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #F5F7FA;
+    white-space: nowrap;
+}
+
+.auth-wordmark b {
+    color: #4C8DFF;
+    font-weight: 700;
+}
+
+/* Theme-Schalter in der dunklen Karte */
+.login-card .theme-toggle {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #C7CEDA;
+    flex-shrink: 0;
+}
+
+.login-card .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+/* ---------- Überschriften ---------- */
+.login-screen .login-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin: 0 0 7px;
+}
+
+.login-screen .login-subtitle {
+    margin: 0 0 18px;
+    color: #98A2B3;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-screen .brand-gradient {
+    background: none;
+    color: #4C8DFF;
+    -webkit-text-fill-color: #4C8DFF;
+}
+
+/* ---------- Fehlermeldungen ---------- */
+.login-screen .auth-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.40);
+    color: #FCA5A5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ---------- Eingabefelder ---------- */
+.auth-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1B1F27;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    padding: 0 12px;
+    min-height: 50px;
+    margin-bottom: 12px;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.auth-field:focus-within {
+    border-color: #2563EB;
+    background: #1D222B;
+}
+
+.auth-field > .material-icons {
+    font-size: 20px;
+    color: #7A869A;
+    flex-shrink: 0;
+}
+
+.auth-field input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #F5F7FA;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 14px 0;
+    min-height: 48px;
+}
+
+.auth-field input::placeholder {
+    color: #6C7789;
+    opacity: 1;
+}
+
+.auth-field input[type="date"] {
+    color-scheme: dark;
+}
+
+.auth-field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.75);
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.auth-eye {
+    border: none;
+    background: transparent;
+    color: #7A869A;
+    cursor: pointer;
+    padding: 7px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 160ms ease, background 160ms ease;
+}
+
+.auth-eye:hover,
+.auth-eye:focus-visible {
+    color: #F5F7FA;
+    background: rgba(255, 255, 255, 0.07);
+    outline: none;
+}
+
+.auth-eye .material-icons {
+    font-size: 20px;
+}
+
+/* ---------- Passwort-Hinweis ---------- */
+.login-screen .password-hint {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.10);
+    color: #98A2B3;
+    border-radius: 12px;
+    margin: -2px 0 12px;
+}
+
+.login-screen .password-hint strong {
+    color: #F5F7FA;
+}
+
+/* ---------- „Passwort vergessen?" ---------- */
+.login-screen .login-reset-row {
+    display: flex;
+    justify-content: center;
+    margin: 2px 0 14px;
+}
+
+.login-screen .forgot-password-link {
+    color: #4C8DFF;
+    font-size: 13px;
+    padding: 6px 8px;
+}
+
+.login-screen .forgot-password-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Buttons ---------- */
+.login-screen .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 16px;
+    letter-spacing: 0.01em;
+}
+
+.login-screen .btn-accent {
+    background: #2563EB;
+    border: 1px solid #2563EB;
+    color: #FFFFFF;
+}
+
+.login-screen .btn-accent:hover {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+.login-screen .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #E5E9F0;
+}
+
+.login-screen .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.30);
+    color: #FFFFFF;
+}
+
+.login-screen .btn .material-icons {
+    font-size: 19px;
+}
+
+/* ---------- Umschalten Anmelden / Registrieren ---------- */
+.auth-switch {
+    text-align: center;
+    font-size: 13.5px;
+    color: #98A2B3;
+    margin: 15px 0 0;
+    line-height: 1.5;
+}
+
+.auth-switch .link-btn {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #4C8DFF;
+}
+
+.auth-switch .link-btn:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Trennlinie „oder" ---------- */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: #6C7789;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.auth-divider span {
+    flex-shrink: 0;
+}
+
+/* ---------- Gast-Bereich ---------- */
+#guest-login-section .btn {
+    margin-top: 0;
+}
+
+/* ---------- Gerätewahl (Registrierung) ---------- */
+.login-screen .device-choice {
+    margin-bottom: 14px;
+}
+
+.login-screen .device-choice button {
+    background: #1B1F27;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #C7CEDA;
+    border-radius: 12px;
+    padding: 11px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.login-screen .device-choice button:hover {
+    background: #1F242D;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+/* ---------- Datenschutz-Häkchen ---------- */
+.login-screen .privacy-check {
+    color: #98A2B3;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.login-screen .privacy-check a {
+    color: #4C8DFF;
+}
+
+/* ---------- Emoji-Logo (z. B. E-Mail-Bestätigung) ---------- */
+.login-screen .login-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 26px;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+.login-screen .login-card p,
+.login-screen .login-card li,
+.login-screen .login-card strong {
+    color: #C7CEDA;
+}
+
+.login-screen .login-card h2,
+.login-screen .login-card h3 {
+    color: #FFFFFF;
+}
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 430px) {
+    .login-screen {
+        padding: 18px 12px 32px;
+        justify-content: flex-start;
+    }
+
+    body .login-screen .login-card {
+        padding: 22px 16px 20px;
+        border-radius: 16px;
+    }
+
+    .login-screen .login-title {
+        font-size: 22px;
+    }
+
+    .auth-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .auth-wordmark {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 350px) {
+    .auth-wordmark {
+        font-size: 14.5px;
+    }
+
+    .auth-field {
+        padding: 0 10px;
+    }
+}
+
+/* ---------- Barrierefreiheit ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .auth-field,
+    .auth-eye,
+    .login-screen .btn,
+    .login-screen .device-choice button {
+        transition: none;
+    }
+}
