@@ -1,10 +1,12 @@
-const CACHE_NAME = 'minijob-finder-v33';
+const CACHE_NAME = 'minijob-finder-v34';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/css/style.css',
   './assets/css/jobs-ausbildung.css',
+  './assets/css/login.css',
+  './assets/img/logo.png',
   './assets/js/config/core.js',
   './assets/js/config/backend.js',
   './assets/js/ui/device.js',
