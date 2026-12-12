@@ -1,0 +1,349 @@
+/* ---------- Seite „Jobs & Ausbildung“ ----------
+   Layout: Hero mit Akzent-Überschrift, 4 zentrierte Kacheln, offizieller Banner, Tipp-Leiste.
+   Farben kommen aus den bestehenden CSS-Variablen von MiniJob Finder
+   (Blau #2563EB, Orange #F97316, Grün #22C55E) – hell/dunkel folgt automatisch. */
+
+.ja-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 6px 4px 24px;
+    animation: jaFade .28s ease both;
+}
+
+@keyframes jaFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Hero ---------- */
+.ja-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 20px 6px;
+    border-radius: var(--radius);
+}
+
+.ja-hero-art {
+    position: absolute;
+    top: -6px;
+    right: 8px;
+    display: flex;
+    gap: 14px;
+    pointer-events: none;
+    opacity: .5;
+}
+
+.ja-hero-icon {
+    font-size: 64px;
+    color: var(--primary-blue);
+    transform: rotate(-8deg);
+}
+
+.ja-hero-icon--2 {
+    font-size: 54px;
+    color: var(--success);
+    transform: rotate(8deg);
+}
+
+.ja-title {
+    position: relative;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.15;
+}
+
+.ja-title-accent { color: var(--primary-blue); }
+
+.ja-lead {
+    position: relative;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 70ch;
+}
+
+/* ---------- Kacheln ---------- */
+.ja-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 14px 6px;
+}
+
+.ja-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 16px 18px;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    min-width: 0;
+}
+
+.ja-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+}
+
+.ja-card:focus-within { border-color: rgba(37, 99, 235, 0.5); }
+
+.ja-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+    transition: transform var(--transition);
+}
+
+.ja-card:hover .ja-icon { transform: scale(1.06); }
+
+.ja-icon .material-icons { font-size: 30px; }
+
+/* Kachel-Akzente in den MiniJob-Finder-Farben */
+.ja-icon--blue {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.20), rgba(37, 99, 235, 0.07));
+    border-color: rgba(37, 99, 235, 0.30);
+    color: var(--primary-blue);
+}
+
+.ja-icon--green {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.20), rgba(34, 197, 94, 0.07));
+    border-color: rgba(34, 197, 94, 0.32);
+    color: var(--success);
+}
+
+.ja-icon--orange {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.20), rgba(249, 115, 22, 0.07));
+    border-color: rgba(249, 115, 22, 0.32);
+    color: var(--accent-orange);
+}
+
+.ja-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.ja-card-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    flex: 1;
+    max-width: 34ch;
+}
+
+/* ---------- Buttons ---------- */
+.ja-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+}
+
+.ja-cta--blue {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-strong));
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.ja-cta--green {
+    background: linear-gradient(135deg, var(--success), #16A34A);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(34, 197, 94, 0.26);
+}
+
+.ja-cta--orange {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-strong));
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(249, 115, 22, 0.26);
+}
+
+.ja-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.ja-cta:active { transform: scale(0.98); }
+
+.ja-cta:focus-visible,
+.ja-official-cta:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.ja-cta-icon { font-size: 17px; }
+
+/* ---------- Offizieller Bereich ---------- */
+.ja-official {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 16px 14px 0;
+    padding: 18px 16px;
+    background: var(--card);
+    border: 1px solid rgba(37, 99, 235, 0.45);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.ja-official-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.20), rgba(37, 99, 235, 0.07));
+    border: 1px solid rgba(37, 99, 235, 0.30);
+    color: var(--primary-blue);
+    flex-shrink: 0;
+}
+
+.ja-official-icon .material-icons { font-size: 27px; }
+
+.ja-official-text { min-width: 0; }
+
+.ja-official h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.ja-official-text p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 70ch;
+}
+
+.ja-official-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #101827;
+    border: 1px solid rgba(16, 24, 39, 0.12);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+}
+
+.ja-official-cta:hover {
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+}
+
+.ja-official-cta:active { transform: scale(0.98); }
+
+/* ---------- Tipp-Leiste ---------- */
+.ja-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 14px 0;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.ja-tip .material-icons {
+    font-size: 17px;
+    color: var(--primary-blue);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 560px) {
+    .ja-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+    .ja-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .ja-title { font-size: 38px; }
+    .ja-hero { padding: 26px 26px 8px; }
+    .ja-hero-icon { font-size: 84px; }
+    .ja-hero-icon--2 { font-size: 72px; }
+    .ja-lead { font-size: 15px; }
+    .ja-official {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 22px;
+    }
+    .ja-official-text { flex: 1; }
+    .ja-official-cta { flex-shrink: 0; }
+}
+
+@media (max-width: 559px) {
+    .ja-grid { grid-template-columns: minmax(0, 1fr); }
+    .ja-title { font-size: 25px; }
+    .ja-hero-art { opacity: .3; }
+    .ja-hero-icon { font-size: 46px; }
+    .ja-hero-icon--2 { font-size: 40px; }
+    .ja-official-cta { width: 100%; white-space: normal; }
+}
+
+/* Sehr schmale Handys: Icons etwas kleiner, Text bleibt lesbar */
+@media (max-width: 380px) {
+    .ja-title { font-size: 22px; }
+    .ja-card { padding: 18px 14px 16px; }
+}
+
+/* ---------- Navigation: langer Menüpunkt sauber darstellen ---------- */
+.nav-item[data-page="jobs-ausbildung"] span:not(.material-icons) {
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+body[data-device="desktop"] .nav-item[data-page="jobs-ausbildung"] span:not(.material-icons) {
+    font-size: 13px;
+    text-align: left;
+    white-space: normal;
+}
+
+@media (max-width: 380px) {
+    .nav-item[data-page="jobs-ausbildung"] span:not(.material-icons) { font-size: 8.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ja-page { animation: none; }
+    .ja-card, .ja-icon, .ja-cta, .ja-official-cta { transition: none; }
+    .ja-card:hover, .ja-cta:hover, .ja-official-cta:hover { transform: none; }
+}
