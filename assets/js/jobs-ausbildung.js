@@ -5,7 +5,6 @@ const BA_JOBSUCHE_URLS = {
     minijobs: 'https://www.arbeitsagentur.de/jobsuche/suche?suchbereich=jobs&was=Minijob',
     ausbildung: 'https://www.arbeitsagentur.de/jobsuche/suche?suchbereich=ausbildung&was=Ausbildung',
     praktikum: 'https://www.arbeitsagentur.de/jobsuche/suche?suchbereich=praktika&was=Praktikum',
-    stellenangebote: 'https://www.arbeitsagentur.de/jobsuche/suche?suchbereich=jobs&was=Stellenangebot',
     suche: 'https://www.arbeitsagentur.de/jobsuche/'
 };
 
@@ -59,14 +58,6 @@ function showJobsAusbildungScreen() {
                 'Praktika finden',
                 BA_JOBSUCHE_URLS.praktikum
             )}
-            ${jaCard(
-                'assignment',
-                'orange',
-                'Stellenangebote',
-                'Entdecke weitere berufliche Möglichkeiten und offene Stellen.',
-                'Stellenangebote finden',
-                BA_JOBSUCHE_URLS.stellenangebote
-            )}
         </div>
 
         <section class="ja-official">
@@ -79,10 +70,5 @@ function showJobsAusbildungScreen() {
                 Zur offiziellen Jobsuche<span class="material-icons ja-cta-icon" aria-hidden="true">open_in_new</span>
             </a>
         </section>
-
-        <p class="ja-tip">
-            <span class="material-icons" aria-hidden="true">info</span>
-            Tipp: Die offizielle Jobsuche öffnet sich in einem neuen Tab. Du bleibst dabei auf MiniJob Finder.
-        </p>
     </div>`;
 }
