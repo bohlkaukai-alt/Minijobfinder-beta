@@ -3166,3 +3166,47 @@ body[data-theme="dark"] .fav-heart.liked { color: #FF6B6B; }
         scroll-behavior: auto !important;
     }
 }
+
+
+/* ---------- Karte: Karte füllt genau den verfügbaren Platz (kein Scrollen) ---------- */
+.main-content:has(#job-map) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.main-content:has(#job-map) > div:first-child {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content:has(#job-map) #job-map {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    width: 100%;
+}
+
+/* ---------- Karte im Darkmode: Symbole deutlicher sichtbar ---------- */
+html[data-theme="dark"] .main-content:has(#job-map) .icon-circle,
+body[data-theme="dark"] .main-content:has(#job-map) .icon-circle {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.34);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .main-content:has(#job-map) .icon-circle .material-icons,
+body[data-theme="dark"] .main-content:has(#job-map) .icon-circle .material-icons {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .main-content:has(#job-map) .category-check,
+body[data-theme="dark"] .main-content:has(#job-map) .category-check {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.30);
+    color: #FFFFFF;
+}
