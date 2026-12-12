@@ -725,13 +725,14 @@ function maybeStartTutorial(){
 
 function getTutorialSteps(){
     return [
-        { title:'🏠 Navigation', text:'Hier wechselst du zwischen Start, Karte, Neu, Chat und Profil.', page:'jobs', selector:'#bottom-nav' },
+        { title:'🏠 Navigation', text:'Hier wechselst du zwischen Start, Karte, Neu, Jobs & Ausbildung, Chat und Profil.', page:'jobs', selector:'#bottom-nav' },
         { title:'💼 / 🙋 Filter', text:'Hier wählst du aus, ob du Arbeit geben, Hilfe suchen oder alles sehen möchtest.', page:'jobs', selector:'.start-type-buttons' },
         { title:'🔍 Suche', text:'Tippe hier um Jobs nach Titel und Beschreibung zu filtern.', page:'jobs', selector:'.search-toggle-btn', onShow(){ document.querySelector('.search-toggle-btn')?.click(); } },
         { title:'🔥 Kategorien', text:'Mit diesen Chips filterst du die Jobs nach Kategorie.', page:'jobs', selector:'.filter-scroll' },
         { title:'📍 Standort', text:'Hier änderst du deinen Ort und den Suchradius.', page:'jobs', selector:'.location-pill' },
         { title:'🗺️ Karte', text:'Über diesen Button öffnest du die Kartenansicht.', page:'jobs', selector:'.nav-item[data-page="map"]' },
         { title:'✏️ Job erstellen', text:'Über „Neu" erstellst du eine eigene Anzeige.', page:'jobs', selector:'.nav-item[data-page="create"]' },
+        { title:'📚 Jobs & Ausbildung', text:'Hier findest du Minijobs, Ausbildungsplätze und Praktika über die offizielle Jobsuche der Bundesagentur für Arbeit.', page:'jobs', selector:'.nav-item[data-page="jobs-ausbildung"]' },
         { title:'📝 Titel', text:'Hier trägst du beim Erstellen den Titel deiner Anzeige ein.', page:'create', selector:'#job-title' },
         { title:'🏷️ Kategorie', text:'Hier wählst du eine Kategorie für deine Anzeige aus.', page:'create', selector:'#job-category' },
         { title:'💬 Chats', text:'Hier findest du Unterhaltungen, Bewerbungen und Nachrichten.', page:'jobs', selector:'.nav-item[data-page="chats"]' },
