@@ -1,9 +1,10 @@
-const CACHE_NAME = 'minijob-finder-v32';
+const CACHE_NAME = 'minijob-finder-v33';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/css/style.css',
+  './assets/css/jobs-ausbildung.css',
   './assets/js/config/core.js',
   './assets/js/config/backend.js',
   './assets/js/ui/device.js',
@@ -38,6 +39,8 @@ const CORE_ASSETS = [
   './assets/data/minijob-limit-fallback.json'
 ,
   './assets/js/job-kind.js'
+,
+  './assets/js/jobs-ausbildung.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => null));
