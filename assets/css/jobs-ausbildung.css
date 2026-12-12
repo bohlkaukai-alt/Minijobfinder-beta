@@ -263,35 +263,13 @@
 
 .ja-official-cta:active { transform: scale(0.98); }
 
-/* ---------- Tipp-Leiste ---------- */
-.ja-tip {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 12px 14px 0;
-    padding: 11px 14px;
-    border-radius: var(--radius-sm);
-    background: rgba(37, 99, 235, 0.08);
-    border: 1px solid rgba(37, 99, 235, 0.16);
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-}
-
-.ja-tip .material-icons {
-    font-size: 17px;
-    color: var(--primary-blue);
-    flex-shrink: 0;
-    margin-top: 1px;
-}
-
 /* ---------- Responsive ---------- */
 @media (min-width: 560px) {
     .ja-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1100px) {
-    .ja-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .ja-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .ja-title { font-size: 38px; }
     .ja-hero { padding: 26px 26px 8px; }
     .ja-hero-icon { font-size: 84px; }
